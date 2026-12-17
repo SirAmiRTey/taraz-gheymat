@@ -1,3 +1,6 @@
+> **TarazGheymat (ترازقیمت)** — RTL-native WordPress & WooCommerce bulk price editor plugin with live dry-run preview, Toman rounding, idempotent REST chunking, and one-click snapshot rollback (`HPOS Ready`).  
+> **Case Study & Architecture:** [siramirtey.ir/projects/taraz-gheymat](https://siramirtey.ir/projects/taraz-gheymat) · **License:** GPL-2.0-or-later
+
 <div dir="rtl" align="right">
 
 # ترازقیمت (TarazGheymat)
