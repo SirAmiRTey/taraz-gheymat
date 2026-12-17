@@ -1,0 +1,2152 @@
+/**
+ * TarazGheymat — WooCommerce Bulk Price Editor (SirAmirTey / siramirtey.ir)
+ * Two-tier OKLCH-derived color tokens scoped under .tz-app and .tz-* classes.
+ */
+
+/* ==========================================================================
+   1. Two-Tier Color & Design Tokens
+   ========================================================================== */
+
+.tz-app {
+	/* Tier 1 — Primitives (OKLCH ramps; never referenced directly in components) */
+	--tz-neutral-0: #FFFFFF;
+	--tz-neutral-50: #F7F9FC;
+	--tz-neutral-100: #EDF0F5;
+	--tz-neutral-200: #DCE2E9;
+	--tz-neutral-300: #C6CDD5;
+	--tz-neutral-400: #818A95;
+	--tz-neutral-500: #66707C;
+	--tz-neutral-600: #4B5561;
+	--tz-neutral-700: #333D48;
+	--tz-neutral-800: #1F2731;
+	--tz-neutral-900: #111820;
+
+	--tz-accent-50: #F0F5FE;
+	--tz-accent-100: #DEE8FB;
+	--tz-accent-200: #C0D4F9;
+	--tz-accent-500: #3472EB;
+	--tz-accent-600: #1656D5;
+	--tz-accent-700: #0C45B4;
+	--tz-accent-800: #0A3891;
+
+	--tz-success-50: #EBF9EE;
+	--tz-success-100: #D4F1DA;
+	--tz-success-200: #B2E0BD;
+	--tz-success-600: #0E793E;
+	--tz-success-700: #02602F;
+
+	--tz-warning-50: #FEF5EA;
+	--tz-warning-100: #FDE8CB;
+	--tz-warning-200: #F7D19C;
+	--tz-warning-700: #855204;
+	--tz-warning-800: #6F4104;
+
+	--tz-danger-50: #FDF1F0;
+	--tz-danger-100: #FBE1DF;
+	--tz-danger-200: #F9C3C0;
+	--tz-danger-600: #BA2333;
+	--tz-danger-700: #9B1626;
+
+	--tz-info-50: #E9F8FB;
+	--tz-info-100: #D1EEF4;
+	--tz-info-200: #AADFEA;
+	--tz-info-700: #0B6376;
+
+	/* Tier 2 — Semantic Role Tokens (ONLY these are referenced in components) */
+	--tz-bg-page: var(--tz-neutral-50);
+	--tz-bg-surface: var(--tz-neutral-0);
+	--tz-bg-subtle: var(--tz-neutral-100);
+	--tz-bg-hover: var(--tz-neutral-100);
+	--tz-bg-inverse: var(--tz-neutral-900);
+
+	--tz-text-primary: var(--tz-neutral-900);
+	--tz-text-secondary: var(--tz-neutral-700);
+	--tz-text-muted: var(--tz-neutral-600);
+	--tz-text-on-solid: var(--tz-neutral-0);
+
+	--tz-border-subtle: var(--tz-neutral-200);
+	--tz-border-default: var(--tz-neutral-300);
+	--tz-border-control: var(--tz-neutral-400);
+
+	--tz-accent-solid: var(--tz-accent-600);
+	--tz-accent-hover: var(--tz-accent-700);
+	--tz-accent-soft: var(--tz-accent-50);
+	--tz-accent-soft-hover: var(--tz-accent-100);
+	--tz-accent-border: var(--tz-accent-200);
+	--tz-accent-text: var(--tz-accent-700);
+	--tz-focus-ring: var(--tz-accent-500);
+
+	--tz-status-success-bg: var(--tz-success-50);
+	--tz-status-success-border: var(--tz-success-200);
+	--tz-status-success-text: var(--tz-success-700);
+	--tz-status-success-solid: var(--tz-success-600);
+
+	--tz-status-warning-bg: var(--tz-warning-50);
+	--tz-status-warning-border: var(--tz-warning-200);
+	--tz-status-warning-text: var(--tz-warning-800);
+
+	--tz-status-danger-bg: var(--tz-danger-50);
+	--tz-status-danger-bg-hover: var(--tz-danger-100);
+	--tz-status-danger-border: var(--tz-danger-200);
+	--tz-status-danger-text: var(--tz-danger-700);
+	--tz-status-danger-solid: var(--tz-danger-600);
+
+	--tz-status-info-bg: var(--tz-info-50);
+	--tz-status-info-border: var(--tz-info-200);
+	--tz-status-info-text: var(--tz-info-700);
+
+	/* Typography & Layout */
+	--tz-font: 'Peyda', 'Vazirmatn', 'IRANSansX', system-ui, -apple-system, 'Segoe UI', Tahoma, sans-serif;
+	--tz-radius-sm: 6px;
+	--tz-radius-md: 10px;
+	--tz-radius-lg: 14px;
+	--tz-radius-pill: 999px;
+	--tz-shadow-sm: 0 1px 2px rgba(17, 24, 32, 0.05);
+	--tz-shadow-md: 0 6px 20px rgba(17, 24, 32, 0.08);
+	--tz-shadow-bar: 0 -8px 28px rgba(17, 24, 32, 0.14);
+	--tz-shadow-modal: 0 24px 48px rgba(17, 24, 32, 0.22);
+	--tz-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+	font-family: var(--tz-font);
+	font-size: 14px;
+	line-height: 1.55;
+	color: var(--tz-text-primary);
+	background-color: var(--tz-bg-page);
+	margin: 16px 0 0 16px;
+	padding: 20px 22px 56px;
+	border-radius: var(--tz-radius-lg);
+	border: 1px solid var(--tz-border-subtle);
+	box-sizing: border-box;
+	max-width: 1480px;
+	-webkit-font-smoothing: antialiased;
+}
+
+body:not(.rtl) .tz-app {
+	margin: 16px 16px 0 0;
+}
+
+.tz-app.tz-has-selection {
+	padding-bottom: 224px;
+}
+
+.tz-app *,
+.tz-app *::before,
+.tz-app *::after {
+	box-sizing: border-box;
+	font-family: inherit;
+}
+
+.tz-app [hidden] {
+	display: none !important;
+}
+
+.tz-app .tz-num {
+	font-variant-numeric: tabular-nums;
+	direction: ltr;
+	unicode-bidi: isolate;
+	display: inline-block;
+}
+
+.tz-app .tz-icon {
+	flex-shrink: 0;
+	display: inline-block;
+	vertical-align: middle;
+}
+
+.tz-app :focus-visible {
+	outline: 2px solid var(--tz-focus-ring);
+	outline-offset: 2px;
+}
+
+.tz-app .tz-noscript {
+	background-color: var(--tz-status-danger-bg);
+	color: var(--tz-status-danger-text);
+	border: 1px solid var(--tz-status-danger-border);
+	border-radius: var(--tz-radius-md);
+	padding: 12px 16px;
+	margin-bottom: 16px;
+	font-weight: 600;
+}
+
+/* ==========================================================================
+   2. Brand Header & Navigation Tabs
+   ========================================================================== */
+
+.tz-app .tz-header {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+	background-color: var(--tz-bg-surface);
+	border: 1px solid var(--tz-border-subtle);
+	border-radius: var(--tz-radius-lg);
+	padding: 16px 20px;
+	margin-bottom: 16px;
+	box-shadow: var(--tz-shadow-sm);
+}
+
+.tz-app .tz-brand {
+	display: flex;
+	align-items: center;
+	gap: 14px;
+	min-width: 0;
+}
+
+.tz-app .tz-brand-mark {
+	width: 44px;
+	height: 44px;
+	border-radius: var(--tz-radius-md);
+	background-color: var(--tz-accent-solid);
+	color: var(--tz-text-on-solid);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	flex-shrink: 0;
+}
+
+.tz-app .tz-brand-text {
+	min-width: 0;
+}
+
+.tz-app .tz-brand-title-row {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	flex-wrap: wrap;
+}
+
+.tz-app .tz-title {
+	margin: 0;
+	padding: 0;
+	font-size: 20px;
+	font-weight: 800;
+	line-height: 1.3;
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-version-pill {
+	font-size: 11px;
+	font-weight: 700;
+	padding: 2px 8px;
+	border-radius: var(--tz-radius-pill);
+	background-color: var(--tz-accent-soft);
+	color: var(--tz-accent-text);
+	border: 1px solid var(--tz-accent-border);
+	direction: ltr;
+}
+
+.tz-app .tz-author-pill {
+	font-size: 11.5px;
+	font-weight: 600;
+	color: var(--tz-text-muted);
+	text-decoration: none;
+	padding: 2px 9px;
+	border-radius: var(--tz-radius-pill);
+	background-color: var(--tz-bg-subtle);
+	border: 1px solid var(--tz-border-subtle);
+	transition: background-color 150ms var(--tz-ease), color 150ms var(--tz-ease), border-color 150ms var(--tz-ease);
+}
+
+.tz-app .tz-author-pill:hover {
+	background-color: var(--tz-accent-soft);
+	color: var(--tz-accent-text);
+	border-color: var(--tz-accent-border);
+}
+
+.tz-app .tz-subtitle {
+	margin: 4px 0 0;
+	font-size: 13px;
+	color: var(--tz-text-muted);
+}
+
+.tz-app .tz-tabs {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 4px;
+	background-color: var(--tz-bg-subtle);
+	border: 1px solid var(--tz-border-subtle);
+	border-radius: var(--tz-radius-md);
+}
+
+.tz-app .tz-tab {
+	display: inline-flex;
+	align-items: center;
+	gap: 7px;
+	padding: 8px 14px;
+	min-height: 38px;
+	border: 1px solid transparent;
+	border-radius: var(--tz-radius-sm);
+	background-color: transparent;
+	color: var(--tz-text-secondary);
+	font-size: 13.5px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 150ms var(--tz-ease), color 150ms var(--tz-ease), border-color 150ms var(--tz-ease);
+}
+
+.tz-app .tz-tab:hover {
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-tab.tz-tab-active {
+	background-color: var(--tz-accent-solid);
+	color: var(--tz-text-on-solid);
+	box-shadow: var(--tz-shadow-sm);
+}
+
+.tz-app .tz-tab-badge {
+	min-width: 22px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: var(--tz-radius-pill);
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-text-primary);
+	font-size: 11.5px;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	border: 1px solid var(--tz-border-subtle);
+}
+
+.tz-app .tz-tab.tz-tab-active .tz-tab-badge {
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-accent-text);
+	border-color: transparent;
+}
+
+/* ==========================================================================
+   3. Buttons, Inputs, Selects (Guaranteed Light-Surface High Contrast)
+   ========================================================================== */
+
+.tz-app .tz-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	gap: 7px;
+	min-height: 38px;
+	padding: 0 14px;
+	border-radius: var(--tz-radius-sm);
+	border: 1px solid transparent;
+	font-size: 13.5px;
+	font-weight: 600;
+	line-height: 1.2;
+	cursor: pointer;
+	white-space: nowrap;
+	text-decoration: none;
+	transition: background-color 150ms var(--tz-ease), color 150ms var(--tz-ease), border-color 150ms var(--tz-ease);
+}
+
+.tz-app .tz-btn:disabled {
+	opacity: 0.55;
+	cursor: not-allowed;
+}
+
+.tz-app .tz-btn-sm {
+	min-height: 32px;
+	padding: 0 11px;
+	font-size: 12.5px;
+}
+
+.tz-app .tz-btn-primary {
+	background-color: var(--tz-accent-solid);
+	color: var(--tz-text-on-solid);
+	border-color: var(--tz-accent-solid);
+}
+
+.tz-app .tz-btn-primary:hover:not(:disabled) {
+	background-color: var(--tz-accent-hover);
+	border-color: var(--tz-accent-hover);
+	color: var(--tz-text-on-solid);
+}
+
+.tz-app .tz-btn-secondary {
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-text-primary);
+	border-color: var(--tz-border-control);
+}
+
+.tz-app .tz-btn-secondary:hover:not(:disabled) {
+	background-color: var(--tz-bg-hover);
+	color: var(--tz-text-primary);
+	border-color: var(--tz-border-control);
+}
+
+.tz-app .tz-btn-ghost {
+	background-color: transparent;
+	color: var(--tz-text-secondary);
+	border-color: transparent;
+}
+
+.tz-app .tz-btn-ghost:hover:not(:disabled) {
+	background-color: var(--tz-bg-hover);
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-btn-danger {
+	background-color: var(--tz-status-danger-solid);
+	color: var(--tz-text-on-solid);
+	border-color: var(--tz-status-danger-solid);
+}
+
+.tz-app .tz-btn-danger:hover:not(:disabled) {
+	background-color: var(--tz-status-danger-text);
+	color: var(--tz-text-on-solid);
+}
+
+.tz-app .tz-btn-danger-soft {
+	background-color: var(--tz-status-danger-bg);
+	color: var(--tz-status-danger-text);
+	border-color: var(--tz-status-danger-border);
+}
+
+.tz-app .tz-btn-danger-soft:hover:not(:disabled) {
+	background-color: var(--tz-status-danger-bg-hover);
+	color: var(--tz-status-danger-text);
+}
+
+.tz-app .tz-btn-link {
+	background: none;
+	border: none;
+	padding: 2px 6px;
+	color: var(--tz-accent-text);
+	font-weight: 700;
+	font-size: 13px;
+	cursor: pointer;
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+.tz-app .tz-btn-link:hover {
+	color: var(--tz-accent-solid);
+}
+
+.tz-app .tz-label {
+	display: block;
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--tz-text-secondary);
+	margin-bottom: 5px;
+}
+
+.tz-app .tz-inline-label {
+	font-size: 12.5px;
+	font-weight: 600;
+	color: var(--tz-text-muted);
+}
+
+.tz-app .tz-input,
+.tz-app .tz-select {
+	width: 100%;
+	height: 38px;
+	min-height: 38px;
+	padding: 0 12px;
+	border: 1px solid var(--tz-border-control);
+	border-radius: var(--tz-radius-sm);
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-text-primary);
+	font-size: 13.5px;
+	line-height: 36px;
+	box-shadow: none;
+	vertical-align: middle;
+	transition: border-color 150ms var(--tz-ease), background-color 150ms var(--tz-ease), box-shadow 150ms var(--tz-ease);
+}
+
+.tz-app .tz-select {
+	cursor: pointer;
+	font-variant-numeric: tabular-nums;
+	padding: 0 10px;
+}
+
+.tz-app .tz-select-sm {
+	width: auto;
+	height: 32px;
+	min-height: 32px;
+	line-height: 30px;
+	font-size: 12.5px;
+	padding: 0 10px;
+}
+
+/* Guarantee OS native <option> readability across Chrome/Firefox/Edge on Win/Linux/macOS */
+.tz-app .tz-select option {
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-input::placeholder {
+	color: var(--tz-text-muted);
+	opacity: 1;
+}
+
+.tz-app .tz-input:hover:not(:disabled),
+.tz-app .tz-select:hover:not(:disabled) {
+	border-color: var(--tz-text-secondary);
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-input:focus,
+.tz-app .tz-select:focus {
+	border-color: var(--tz-accent-solid);
+	box-shadow: 0 0 0 3px var(--tz-accent-soft-hover);
+	outline: none;
+}
+
+.tz-app .tz-select:disabled,
+.tz-app .tz-input:disabled {
+	background-color: var(--tz-bg-subtle);
+	color: var(--tz-text-muted);
+	border-color: var(--tz-border-subtle);
+	cursor: not-allowed;
+}
+
+.tz-app .tz-input-num {
+	direction: ltr;
+	text-align: right;
+	font-variant-numeric: tabular-nums;
+}
+
+.tz-app .tz-checkbox-wrap {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 32px;
+	height: 32px;
+	cursor: pointer;
+}
+
+.tz-app .tz-checkbox {
+	width: 18px;
+	height: 18px;
+	margin: 0;
+	accent-color: var(--tz-accent-solid);
+	cursor: pointer;
+	border-radius: 4px;
+}
+
+/* ==========================================================================
+   4. Filter Toolbar & Alerts
+   ========================================================================== */
+
+.tz-app .tz-toolbar {
+	background-color: var(--tz-bg-surface);
+	border: 1px solid var(--tz-border-subtle);
+	border-radius: var(--tz-radius-lg);
+	padding: 16px;
+	margin-bottom: 14px;
+	box-shadow: var(--tz-shadow-sm);
+}
+
+.tz-app .tz-toolbar-primary {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	margin-bottom: 14px;
+}
+
+.tz-app .tz-search-wrap {
+	position: relative;
+	flex: 1 1 360px;
+	max-width: 560px;
+}
+
+.tz-app .tz-search-icon {
+	position: absolute;
+	top: 50%;
+	right: 12px;
+	transform: translateY(-50%);
+	color: var(--tz-text-muted);
+	pointer-events: none;
+	display: inline-flex;
+}
+
+body:not(.rtl) .tz-app .tz-search-icon {
+	right: auto;
+	left: 12px;
+}
+
+.tz-app .tz-search-input {
+	padding-right: 38px;
+	padding-left: 36px;
+}
+
+body:not(.rtl) .tz-app .tz-search-input {
+	padding-left: 38px;
+	padding-right: 36px;
+}
+
+.tz-app .tz-input-clear {
+	position: absolute;
+	top: 50%;
+	left: 8px;
+	transform: translateY(-50%);
+	width: 26px;
+	height: 26px;
+	border: none;
+	border-radius: var(--tz-radius-sm);
+	background-color: transparent;
+	color: var(--tz-text-muted);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+body:not(.rtl) .tz-app .tz-input-clear {
+	left: auto;
+	right: 8px;
+}
+
+.tz-app .tz-input-clear:hover {
+	background-color: var(--tz-bg-hover);
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-toolbar-actions {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.tz-app .tz-mobile-only {
+	display: none;
+}
+
+.tz-app .tz-pill-count {
+	min-width: 20px;
+	height: 20px;
+	padding: 0 6px;
+	border-radius: var(--tz-radius-pill);
+	background-color: var(--tz-accent-solid);
+	color: var(--tz-text-on-solid);
+	font-size: 11px;
+	font-weight: 700;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.tz-app .tz-filter-grid {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(140px, 1fr)) minmax(210px, 1.4fr);
+	gap: 12px;
+	align-items: end;
+}
+
+.tz-app .tz-range-inputs {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+}
+
+.tz-app .tz-range-sep {
+	color: var(--tz-text-muted);
+	font-weight: 700;
+}
+
+.tz-app .tz-selection-banner {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	background-color: var(--tz-accent-soft);
+	color: var(--tz-accent-text);
+	border: 1px solid var(--tz-accent-border);
+	border-radius: var(--tz-radius-md);
+	padding: 10px 16px;
+	margin-bottom: 12px;
+	font-size: 13.5px;
+	font-weight: 600;
+}
+
+.tz-app .tz-alert {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 16px;
+	border-radius: var(--tz-radius-md);
+	margin-bottom: 14px;
+	font-size: 13.5px;
+	font-weight: 600;
+	border: 1px solid var(--tz-border-subtle);
+}
+
+.tz-app .tz-alert-content {
+	display: flex;
+	align-items: center;
+	gap: 9px;
+}
+
+.tz-app .tz-alert-danger {
+	background-color: var(--tz-status-danger-bg);
+	border-color: var(--tz-status-danger-border);
+	color: var(--tz-status-danger-text);
+}
+
+.tz-app .tz-alert-warning {
+	background-color: var(--tz-status-warning-bg);
+	border-color: var(--tz-status-warning-border);
+	color: var(--tz-status-warning-text);
+}
+
+.tz-app .tz-alert-info {
+	background-color: var(--tz-status-info-bg);
+	border-color: var(--tz-status-info-border);
+	color: var(--tz-status-info-text);
+}
+
+/* ==========================================================================
+   5. Product & History Tables
+   ========================================================================== */
+
+.tz-app .tz-surface-card {
+	background-color: var(--tz-bg-surface);
+	border: 1px solid var(--tz-border-subtle);
+	border-radius: var(--tz-radius-lg);
+	box-shadow: var(--tz-shadow-sm);
+	overflow: hidden;
+}
+
+.tz-app .tz-table-meta {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding: 12px 16px;
+	border-bottom: 1px solid var(--tz-border-subtle);
+	background-color: var(--tz-bg-surface);
+}
+
+.tz-app .tz-results-summary {
+	font-size: 13px;
+	font-weight: 700;
+	color: var(--tz-text-secondary);
+}
+
+.tz-app .tz-table-meta-controls {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	flex-wrap: wrap;
+}
+
+.tz-app .tz-quick-tip {
+	font-size: 12px;
+	color: var(--tz-text-muted);
+	background-color: var(--tz-bg-subtle);
+	padding: 4px 10px;
+	border-radius: var(--tz-radius-pill);
+}
+
+.tz-app .tz-table-scroll {
+	width: 100%;
+	overflow-x: auto;
+}
+
+.tz-app .tz-table {
+	width: 100%;
+	border-collapse: collapse;
+	text-align: right;
+}
+
+body:not(.rtl) .tz-app .tz-table {
+	text-align: left;
+}
+
+.tz-app .tz-table thead th {
+	padding: 11px 14px;
+	font-size: 12.5px;
+	font-weight: 700;
+	color: var(--tz-text-secondary);
+	background-color: var(--tz-bg-subtle);
+	border-bottom: 1px solid var(--tz-border-subtle);
+	white-space: nowrap;
+}
+
+.tz-app .tz-table tbody td {
+	padding: 12px 14px;
+	border-bottom: 1px solid var(--tz-border-subtle);
+	vertical-align: middle;
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-table tbody tr:last-child td {
+	border-bottom: none;
+}
+
+.tz-app .tz-table tbody tr:hover {
+	background-color: var(--tz-bg-page);
+}
+
+.tz-app .tz-row-selected {
+	background-color: var(--tz-accent-soft) !important;
+}
+
+.tz-app .tz-col-check {
+	width: 48px;
+	text-align: center;
+}
+
+.tz-app .tz-col-type {
+	width: 118px;
+}
+
+.tz-app .tz-col-stock {
+	width: 120px;
+}
+
+.tz-app .tz-col-price,
+.tz-app .tz-col-sale {
+	width: 210px;
+}
+
+.tz-app .tz-product-cell {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	min-width: 240px;
+}
+
+.tz-app .tz-expand-btn {
+	width: 28px;
+	height: 28px;
+	border-radius: var(--tz-radius-sm);
+	border: 1px solid var(--tz-border-default);
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-text-secondary);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	flex-shrink: 0;
+	transition: transform 150ms var(--tz-ease), background-color 150ms var(--tz-ease);
+}
+
+.tz-app .tz-expand-btn:hover {
+	background-color: var(--tz-bg-hover);
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-expand-btn.tz-expanded svg {
+	transform: rotate(-90deg);
+}
+
+.tz-app .tz-expand-spacer {
+	width: 28px;
+	flex-shrink: 0;
+}
+
+.tz-app .tz-thumb {
+	width: 40px;
+	height: 40px;
+	border-radius: var(--tz-radius-sm);
+	border: 1px solid var(--tz-border-subtle);
+	background-color: var(--tz-bg-subtle);
+	color: var(--tz-text-muted);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	overflow: hidden;
+	flex-shrink: 0;
+}
+
+.tz-app .tz-thumb img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+	display: block;
+}
+
+.tz-app .tz-product-info {
+	min-width: 0;
+	flex: 1;
+}
+
+.tz-app .tz-product-title-row {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.tz-app .tz-product-title {
+	font-weight: 700;
+	font-size: 13.5px;
+	color: var(--tz-text-primary);
+	text-decoration: none;
+}
+
+.tz-app a.tz-product-title:hover {
+	color: var(--tz-accent-text);
+	text-decoration: underline;
+}
+
+.tz-app .tz-product-meta {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+	margin-top: 4px;
+	font-size: 11.5px;
+	color: var(--tz-text-muted);
+}
+
+.tz-app .tz-sku-chip,
+.tz-app .tz-cat-chip {
+	display: inline-flex;
+	align-items: center;
+	padding: 1px 7px;
+	border-radius: var(--tz-radius-sm);
+	font-size: 11px;
+	font-weight: 600;
+	border: 1px solid var(--tz-border-subtle);
+}
+
+.tz-app .tz-sku-chip {
+	background-color: var(--tz-bg-subtle);
+	color: var(--tz-text-secondary);
+	direction: ltr;
+}
+
+.tz-app .tz-cat-chip {
+	background-color: var(--tz-accent-soft);
+	color: var(--tz-accent-text);
+	border-color: var(--tz-accent-border);
+}
+
+/* Variation Sub-Rows */
+.tz-app .tz-variation-row {
+	background-color: var(--tz-bg-page);
+}
+
+.tz-app .tz-variation-cell {
+	display: flex;
+	align-items: center;
+	gap: 10px;
+	padding-right: 32px;
+}
+
+body:not(.rtl) .tz-app .tz-variation-cell {
+	padding-right: 0;
+	padding-left: 32px;
+}
+
+.tz-app .tz-variation-connector {
+	width: 14px;
+	height: 14px;
+	border-right: 2px solid var(--tz-border-default);
+	border-bottom: 2px solid var(--tz-border-default);
+	border-bottom-right-radius: 4px;
+	flex-shrink: 0;
+}
+
+body:not(.rtl) .tz-app .tz-variation-connector {
+	border-right: none;
+	border-left: 2px solid var(--tz-border-default);
+	border-bottom-right-radius: 0;
+	border-bottom-left-radius: 4px;
+}
+
+.tz-app .tz-attr-pills {
+	display: flex;
+	align-items: center;
+	gap: 5px;
+	flex-wrap: wrap;
+}
+
+.tz-app .tz-attr-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 2px 8px;
+	border-radius: var(--tz-radius-sm);
+	background-color: var(--tz-bg-surface);
+	border: 1px solid var(--tz-border-default);
+	font-size: 12px;
+	font-weight: 600;
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-attr-name {
+	color: var(--tz-text-muted);
+	font-weight: 500;
+}
+
+/* Badges */
+.tz-app .tz-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 4px;
+	padding: 3px 9px;
+	border-radius: var(--tz-radius-pill);
+	font-size: 11.5px;
+	font-weight: 700;
+	white-space: nowrap;
+	border: 1px solid transparent;
+}
+
+.tz-app .tz-badge-neutral {
+	background-color: var(--tz-bg-subtle);
+	color: var(--tz-text-secondary);
+	border-color: var(--tz-border-subtle);
+}
+
+.tz-app .tz-badge-primary {
+	background-color: var(--tz-accent-soft);
+	color: var(--tz-accent-text);
+	border-color: var(--tz-accent-border);
+}
+
+.tz-app .tz-badge-success {
+	background-color: var(--tz-status-success-bg);
+	color: var(--tz-status-success-text);
+	border-color: var(--tz-status-success-border);
+}
+
+.tz-app .tz-badge-warning {
+	background-color: var(--tz-status-warning-bg);
+	color: var(--tz-status-warning-text);
+	border-color: var(--tz-status-warning-border);
+}
+
+.tz-app .tz-badge-danger {
+	background-color: var(--tz-status-danger-bg);
+	color: var(--tz-status-danger-text);
+	border-color: var(--tz-status-danger-border);
+}
+
+.tz-app .tz-badge-info {
+	background-color: var(--tz-status-info-bg);
+	color: var(--tz-status-info-text);
+	border-color: var(--tz-status-info-border);
+}
+
+.tz-app .tz-sub-meta {
+	display: block;
+	font-size: 11.5px;
+	color: var(--tz-text-muted);
+	margin-top: 3px;
+}
+
+/* Price Cells & Inline Quick Edit */
+.tz-app .tz-price-trigger {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+	padding: 5px 9px;
+	border-radius: var(--tz-radius-sm);
+	border: 1px dashed transparent;
+	background-color: transparent;
+	color: var(--tz-text-primary);
+	cursor: pointer;
+	font-size: 13.5px;
+	font-weight: 700;
+	text-align: right;
+	transition: background-color 140ms var(--tz-ease), border-color 140ms var(--tz-ease);
+}
+
+.tz-app .tz-price-trigger:hover {
+	background-color: var(--tz-accent-soft);
+	border-color: var(--tz-accent-border);
+}
+
+.tz-app .tz-price-currency {
+	font-size: 11.5px;
+	font-weight: 500;
+	color: var(--tz-text-muted);
+}
+
+.tz-app .tz-price-empty {
+	color: var(--tz-text-muted);
+	font-weight: 500;
+	font-size: 12.5px;
+}
+
+.tz-app .tz-price-range {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	flex-wrap: wrap;
+	font-weight: 700;
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-price-hint {
+	display: block;
+	font-size: 11px;
+	color: var(--tz-text-muted);
+	margin-top: 4px;
+}
+
+.tz-app .tz-edit-cue {
+	color: var(--tz-accent-text);
+	opacity: 0.45;
+	display: inline-flex;
+	transition: opacity 140ms var(--tz-ease);
+}
+
+.tz-app .tz-price-trigger:hover .tz-edit-cue {
+	opacity: 1;
+}
+
+.tz-app .tz-discount-badge {
+	display: inline-flex;
+	align-items: center;
+	padding: 1px 6px;
+	border-radius: var(--tz-radius-sm);
+	background-color: var(--tz-status-danger-bg);
+	color: var(--tz-status-danger-text);
+	border: 1px solid var(--tz-status-danger-border);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.tz-app .tz-inline-editor {
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+	min-width: 165px;
+}
+
+.tz-app .tz-inline-editor-row {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+}
+
+.tz-app .tz-inline-input {
+	min-height: 32px;
+	padding: 0 8px;
+	font-size: 13px;
+}
+
+.tz-app .tz-inline-btn {
+	width: 30px;
+	height: 30px;
+	border-radius: var(--tz-radius-sm);
+	border: 1px solid var(--tz-border-control);
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-text-primary);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+	flex-shrink: 0;
+}
+
+.tz-app .tz-inline-btn-save {
+	background-color: var(--tz-accent-solid);
+	border-color: var(--tz-accent-solid);
+	color: var(--tz-text-on-solid);
+}
+
+.tz-app .tz-inline-btn-save:hover {
+	background-color: var(--tz-accent-hover);
+}
+
+.tz-app .tz-inline-btn-cancel:hover {
+	background-color: var(--tz-bg-hover);
+}
+
+.tz-app .tz-inline-meta {
+	font-size: 11px;
+	color: var(--tz-text-muted);
+}
+
+.tz-app .tz-inline-error {
+	font-size: 11.5px;
+	font-weight: 600;
+	color: var(--tz-status-danger-text);
+}
+
+@keyframes tzCellFlash {
+	0% { background-color: var(--tz-status-success-bg); }
+	100% { background-color: transparent; }
+}
+
+.tz-app .tz-cell-flash {
+	animation: tzCellFlash 900ms var(--tz-ease);
+}
+
+/* Skeleton, Empty & Pagination */
+.tz-app .tz-skeleton-thumb,
+.tz-app .tz-skeleton-bar {
+	background-color: var(--tz-bg-subtle);
+	border-radius: var(--tz-radius-sm);
+	animation: tzPulse 1.2s ease-in-out infinite;
+}
+
+.tz-app .tz-skeleton-thumb {
+	width: 40px;
+	height: 40px;
+}
+
+.tz-app .tz-skeleton-bar {
+	height: 14px;
+	width: 100%;
+}
+
+@keyframes tzPulse {
+	0%, 100% { opacity: 1; }
+	50% { opacity: 0.45; }
+}
+
+.tz-app .tz-empty-state {
+	text-align: center;
+	padding: 40px 20px;
+	color: var(--tz-text-muted);
+}
+
+.tz-app .tz-empty-icon {
+	width: 48px;
+	height: 48px;
+	margin: 0 auto 12px;
+	border-radius: var(--tz-radius-md);
+	background-color: var(--tz-bg-subtle);
+	color: var(--tz-text-secondary);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+}
+
+.tz-app .tz-empty-title {
+	margin: 0 0 6px;
+	font-size: 15px;
+	font-weight: 700;
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-empty-desc {
+	margin: 0 0 14px;
+	font-size: 13px;
+	color: var(--tz-text-muted);
+}
+
+.tz-app .tz-pagination {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding: 12px 16px;
+	border-top: 1px solid var(--tz-border-subtle);
+}
+
+.tz-app .tz-pagination-info {
+	font-size: 12.5px;
+	color: var(--tz-text-muted);
+}
+
+.tz-app .tz-pagination-buttons {
+	display: flex;
+	align-items: center;
+	gap: 4px;
+	flex-wrap: wrap;
+}
+
+.tz-app .tz-page-btn {
+	min-width: 34px;
+	height: 34px;
+	padding: 0 10px;
+	border-radius: var(--tz-radius-sm);
+	border: 1px solid var(--tz-border-default);
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-text-primary);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.tz-app .tz-page-btn:hover:not(:disabled) {
+	background-color: var(--tz-bg-hover);
+}
+
+.tz-app .tz-page-btn.tz-page-active {
+	background-color: var(--tz-accent-solid);
+	border-color: var(--tz-accent-solid);
+	color: var(--tz-text-on-solid);
+}
+
+.tz-app .tz-page-btn:disabled {
+	opacity: 0.45;
+	cursor: not-allowed;
+}
+
+.tz-app .tz-page-ellipsis {
+	padding: 0 6px;
+	color: var(--tz-text-muted);
+}
+
+/* History Tab */
+.tz-app .tz-history-toolbar {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	margin-bottom: 12px;
+}
+
+.tz-app .tz-status-pills {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+	background-color: var(--tz-bg-surface);
+	border: 1px solid var(--tz-border-subtle);
+	padding: 4px;
+	border-radius: var(--tz-radius-md);
+}
+
+.tz-app .tz-status-pill {
+	min-height: 32px;
+	padding: 0 12px;
+	border: 1px solid transparent;
+	border-radius: var(--tz-radius-sm);
+	background-color: transparent;
+	color: var(--tz-text-secondary);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+}
+
+.tz-app .tz-status-pill:hover {
+	background-color: var(--tz-bg-hover);
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-status-pill.tz-status-pill-active {
+	background-color: var(--tz-accent-solid);
+	color: var(--tz-text-on-solid);
+}
+
+.tz-app .tz-batch-uid {
+	font-size: 11px;
+	color: var(--tz-text-muted);
+	font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.tz-app .tz-history-actions {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+/* ==========================================================================
+   6. Elevated Sticky Bulk Action Panel (WP Admin RTL/LTR Sidebar Offsets)
+   ========================================================================== */
+
+.tz-app .tz-bulk-bar {
+	position: fixed;
+	bottom: 0;
+	right: 160px;
+	left: 0;
+	z-index: 9990;
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-text-primary);
+	border-top: 3px solid var(--tz-accent-solid);
+	box-shadow: var(--tz-shadow-bar);
+	transform: translateY(105%);
+	opacity: 0;
+	pointer-events: none;
+	transition: transform 200ms var(--tz-ease), opacity 180ms var(--tz-ease);
+}
+
+.tz-app .tz-bulk-bar.tz-bulk-bar-visible {
+	transform: translateY(0);
+	opacity: 1;
+	pointer-events: auto;
+}
+
+/* WordPress Admin RTL / LTR / Folded / Auto-Fold / Standalone Exact Alignment */
+body.rtl .tz-app .tz-bulk-bar {
+	right: 160px;
+	left: 0;
+}
+
+body.rtl.folded .tz-app .tz-bulk-bar {
+	right: 36px;
+	left: 0;
+}
+
+body:not(.rtl) .tz-app .tz-bulk-bar {
+	left: 160px;
+	right: 0;
+}
+
+body:not(.rtl).folded .tz-app .tz-bulk-bar {
+	left: 36px;
+	right: 0;
+}
+
+@media (max-width: 960px) and (min-width: 783px) {
+	body.rtl.auto-fold .tz-app .tz-bulk-bar {
+		right: 36px;
+		left: 0;
+	}
+	body:not(.rtl).auto-fold .tz-app .tz-bulk-bar {
+		left: 36px;
+		right: 0;
+	}
+}
+
+body.tz-standalone .tz-app .tz-bulk-bar {
+	left: 0;
+	right: 0;
+}
+
+.tz-app .tz-bulk-bar-inner {
+	max-width: 1460px;
+	margin: 0 auto;
+	padding: 12px 20px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 12px;
+}
+
+/* Row 1: Selection count + Live Plain-Persian Formula Preview + Advanced Toggle */
+.tz-app .tz-bulk-bar-top {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	flex-wrap: wrap;
+	padding-bottom: 10px;
+	border-bottom: 1px solid var(--tz-border-subtle);
+}
+
+.tz-app .tz-bulk-selection-info {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.tz-app .tz-bulk-count-badge {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	padding: 5px 12px;
+	border-radius: var(--tz-radius-pill);
+	background-color: var(--tz-accent-solid);
+	color: var(--tz-text-on-solid);
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.tz-app .tz-bulk-live-preview {
+	flex: 1 1 320px;
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	padding: 6px 12px;
+	border-radius: var(--tz-radius-sm);
+	background-color: var(--tz-bg-subtle);
+	border: 1px solid var(--tz-border-subtle);
+	color: var(--tz-text-secondary);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.tz-app .tz-bulk-live-preview.tz-preview-ready {
+	background-color: var(--tz-status-success-bg);
+	border-color: var(--tz-status-success-border);
+	color: var(--tz-status-success-text);
+}
+
+.tz-app .tz-bulk-live-preview.tz-preview-warn {
+	background-color: var(--tz-status-warning-bg);
+	border-color: var(--tz-status-warning-border);
+	color: var(--tz-status-warning-text);
+}
+
+.tz-app .tz-advanced-toggle-open {
+	background-color: var(--tz-accent-soft);
+	border-color: var(--tz-accent-border);
+	color: var(--tz-accent-text);
+}
+
+.tz-app .tz-advanced-chip {
+	padding: 2px 8px;
+	border-radius: var(--tz-radius-pill);
+	background-color: var(--tz-bg-subtle);
+	color: var(--tz-text-secondary);
+	font-size: 11.5px;
+	font-weight: 700;
+}
+
+.tz-app .tz-advanced-toggle-open .tz-advanced-chip {
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-accent-text);
+}
+
+/* Row 2: Simple 3-Step Workflow */
+.tz-app .tz-bulk-bar-main {
+	display: flex;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px;
+	flex-wrap: wrap;
+}
+
+.tz-app .tz-bulk-step {
+	display: flex;
+	flex-direction: column;
+	gap: 6px;
+}
+
+.tz-app .tz-step-label {
+	font-size: 12px;
+	font-weight: 700;
+	color: var(--tz-text-secondary);
+}
+
+.tz-app .tz-action-pills {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.tz-app .tz-action-pill {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	min-height: 38px;
+	padding: 0 13px;
+	border-radius: var(--tz-radius-sm);
+	border: 1px solid var(--tz-border-control);
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-text-primary);
+	font-size: 13px;
+	font-weight: 600;
+	cursor: pointer;
+	transition: background-color 140ms var(--tz-ease), border-color 140ms var(--tz-ease), color 140ms var(--tz-ease);
+}
+
+.tz-app .tz-action-pill:hover {
+	background-color: var(--tz-bg-hover);
+	border-color: var(--tz-text-secondary);
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-action-pill.tz-action-pill-active {
+	background-color: var(--tz-accent-soft);
+	border-color: var(--tz-accent-solid);
+	color: var(--tz-accent-text);
+	box-shadow: inset 0 0 0 1px var(--tz-accent-solid);
+}
+
+.tz-app .tz-action-pill-danger:hover {
+	background-color: var(--tz-status-danger-bg);
+	border-color: var(--tz-status-danger-border);
+	color: var(--tz-status-danger-text);
+}
+
+.tz-app .tz-action-pill-danger.tz-action-pill-active {
+	background-color: var(--tz-status-danger-bg);
+	border-color: var(--tz-status-danger-solid);
+	color: var(--tz-status-danger-text);
+	box-shadow: inset 0 0 0 1px var(--tz-status-danger-solid);
+}
+
+/* Step 2: Value + Segmented Unit Toggle */
+.tz-app .tz-bulk-step-value {
+	min-width: 240px;
+}
+
+.tz-app .tz-value-control {
+	display: flex;
+	align-items: stretch;
+	gap: 6px;
+}
+
+.tz-app .tz-bulk-value-input {
+	width: 150px;
+	font-weight: 700;
+	font-size: 14px;
+}
+
+.tz-app .tz-unit-toggle,
+.tz-app .tz-segmented {
+	display: inline-flex;
+	align-items: center;
+	background-color: var(--tz-bg-subtle);
+	border: 1px solid var(--tz-border-default);
+	border-radius: var(--tz-radius-sm);
+	padding: 2px;
+	gap: 2px;
+}
+
+.tz-app .tz-unit-btn,
+.tz-app .tz-seg-btn {
+	min-height: 32px;
+	padding: 0 11px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background-color: transparent;
+	color: var(--tz-text-secondary);
+	font-size: 12.5px;
+	font-weight: 700;
+	cursor: pointer;
+	white-space: nowrap;
+	transition: background-color 140ms var(--tz-ease), color 140ms var(--tz-ease);
+}
+
+.tz-app .tz-unit-btn:hover,
+.tz-app .tz-seg-btn:hover {
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-unit-btn.tz-unit-btn-active,
+.tz-app .tz-seg-btn.tz-seg-btn-active {
+	background-color: var(--tz-accent-solid);
+	color: var(--tz-text-on-solid);
+}
+
+.tz-app .tz-unit-fixed-label {
+	display: inline-flex;
+	align-items: center;
+	padding: 0 12px;
+	border-radius: var(--tz-radius-sm);
+	background-color: var(--tz-bg-subtle);
+	border: 1px solid var(--tz-border-subtle);
+	color: var(--tz-text-secondary);
+	font-size: 12.5px;
+	font-weight: 700;
+}
+
+.tz-app .tz-bulk-cta-btn {
+	min-height: 40px;
+	padding: 0 20px;
+	font-size: 14px;
+	font-weight: 700;
+}
+
+/* Row 3: Collapsible Advanced Drawer */
+.tz-app .tz-bulk-advanced {
+	display: flex;
+	align-items: flex-end;
+	gap: 20px;
+	flex-wrap: wrap;
+	padding: 12px 14px;
+	background-color: var(--tz-bg-page);
+	border: 1px solid var(--tz-border-subtle);
+	border-radius: var(--tz-radius-md);
+}
+
+.tz-app .tz-advanced-group {
+	display: flex;
+	flex-direction: column;
+}
+
+.tz-app .tz-rounding-pair {
+	display: grid;
+	grid-template-columns: minmax(150px, 1fr) minmax(120px, 1fr);
+	gap: 8px;
+}
+
+.tz-app .tz-skip-empty-toggle {
+	display: inline-flex;
+	align-items: center;
+	gap: 8px;
+	min-height: 38px;
+	font-size: 13px;
+	font-weight: 600;
+	color: var(--tz-text-primary);
+	cursor: pointer;
+}
+
+/* ==========================================================================
+   7. Modal Dialog, KPIs, Diff Table, Progress Bar & Toasts
+   ========================================================================== */
+
+.tz-app .tz-modal-backdrop {
+	position: fixed;
+	inset: 0;
+	z-index: 100020;
+	background-color: rgba(17, 24, 32, 0.52);
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	padding: 20px;
+}
+
+.tz-app .tz-modal-dialog {
+	width: 100%;
+	max-width: 960px;
+	max-height: calc(100vh - 40px);
+	background-color: var(--tz-bg-surface);
+	border-radius: var(--tz-radius-lg);
+	box-shadow: var(--tz-shadow-modal);
+	border: 1px solid var(--tz-border-subtle);
+	display: flex;
+	flex-direction: column;
+	overflow: hidden;
+}
+
+.tz-app .tz-modal-dialog.tz-modal-sm {
+	max-width: 540px;
+}
+
+.tz-app .tz-modal-header {
+	display: flex;
+	align-items: flex-start;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 16px 20px;
+	border-bottom: 1px solid var(--tz-border-subtle);
+}
+
+.tz-app .tz-modal-title {
+	margin: 0;
+	font-size: 17px;
+	font-weight: 800;
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-modal-subtitle {
+	margin: 4px 0 0;
+	font-size: 13px;
+	color: var(--tz-text-muted);
+}
+
+.tz-app .tz-modal-close {
+	width: 34px;
+	height: 34px;
+	border-radius: var(--tz-radius-sm);
+	border: 1px solid var(--tz-border-subtle);
+	background-color: var(--tz-bg-surface);
+	color: var(--tz-text-secondary);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+.tz-app .tz-modal-close:hover {
+	background-color: var(--tz-bg-hover);
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-modal-body {
+	padding: 16px 20px;
+	overflow-y: auto;
+	flex: 1 1 auto;
+}
+
+.tz-app .tz-modal-footer {
+	display: flex;
+	align-items: center;
+	justify-content: flex-end;
+	gap: 10px;
+	padding: 14px 20px;
+	border-top: 1px solid var(--tz-border-subtle);
+	background-color: var(--tz-bg-page);
+}
+
+.tz-app .tz-modal-loading {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: 12px;
+	padding: 36px 16px;
+	color: var(--tz-text-secondary);
+	font-weight: 600;
+}
+
+.tz-app .tz-kpi-strip {
+	display: grid;
+	grid-template-columns: repeat(4, minmax(120px, 1fr));
+	gap: 10px;
+	margin-bottom: 14px;
+}
+
+.tz-app .tz-kpi-chip {
+	background-color: var(--tz-bg-page);
+	border: 1px solid var(--tz-border-subtle);
+	border-radius: var(--tz-radius-md);
+	padding: 12px 14px;
+	display: flex;
+	flex-direction: column;
+	gap: 4px;
+}
+
+.tz-app .tz-kpi-chip-success {
+	background-color: var(--tz-status-success-bg);
+	border-color: var(--tz-status-success-border);
+	color: var(--tz-status-success-text);
+}
+
+.tz-app .tz-kpi-chip-warning {
+	background-color: var(--tz-status-warning-bg);
+	border-color: var(--tz-status-warning-border);
+	color: var(--tz-status-warning-text);
+}
+
+.tz-app .tz-kpi-chip-danger {
+	background-color: var(--tz-status-danger-bg);
+	border-color: var(--tz-status-danger-border);
+	color: var(--tz-status-danger-text);
+}
+
+.tz-app .tz-kpi-label {
+	font-size: 12px;
+	font-weight: 600;
+}
+
+.tz-app .tz-kpi-value {
+	font-size: 20px;
+	font-weight: 800;
+}
+
+.tz-app .tz-diff-line {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-wrap: wrap;
+}
+
+.tz-app .tz-old-price {
+	color: var(--tz-text-muted);
+	text-decoration: line-through;
+	font-size: 12.5px;
+}
+
+.tz-app .tz-new-price {
+	color: var(--tz-text-primary);
+	font-weight: 800;
+	font-size: 13.5px;
+}
+
+.tz-app .tz-delta-pos {
+	padding: 1px 6px;
+	border-radius: var(--tz-radius-sm);
+	background-color: var(--tz-status-success-bg);
+	color: var(--tz-status-success-text);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.tz-app .tz-delta-neg {
+	padding: 1px 6px;
+	border-radius: var(--tz-radius-sm);
+	background-color: var(--tz-status-danger-bg);
+	color: var(--tz-status-danger-text);
+	font-size: 11px;
+	font-weight: 700;
+}
+
+.tz-app .tz-warning-list {
+	margin: 6px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.tz-app .tz-warning-item {
+	font-size: 11.5px;
+	color: var(--tz-status-warning-text);
+	margin-top: 2px;
+}
+
+/* Progress Bar */
+.tz-app .tz-progress-box {
+	display: flex;
+	flex-direction: column;
+	gap: 10px;
+	padding: 12px 0;
+}
+
+.tz-app .tz-progress-head {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	font-weight: 700;
+	color: var(--tz-text-primary);
+}
+
+.tz-app .tz-progress-track {
+	width: 100%;
+	height: 12px;
+	border-radius: var(--tz-radius-pill);
+	background-color: var(--tz-bg-subtle);
+	overflow: hidden;
+}
+
+.tz-app .tz-progress-fill {
+	height: 100%;
+	width: 0%;
+	background-color: var(--tz-accent-solid);
+	border-radius: var(--tz-radius-pill);
+	transition: width 200ms var(--tz-ease);
+}
+
+.tz-app .tz-progress-stats {
+	display: flex;
+	align-items: center;
+	gap: 16px;
+	font-size: 13px;
+	color: var(--tz-text-secondary);
+}
+
+/* Spinner */
+.tz-app .tz-spinner {
+	display: inline-block;
+	width: 16px;
+	height: 16px;
+	border: 2px solid var(--tz-border-default);
+	border-top-color: var(--tz-accent-solid);
+	border-radius: 50%;
+	animation: tzSpin 0.7s linear infinite;
+}
+
+@keyframes tzSpin {
+	to { transform: rotate(360deg); }
+}
+
+/* Toasts (bottom-left in RTL, above bulk bar when open) */
+.tz-app .tz-toast-container {
+	position: fixed;
+	bottom: 20px;
+	left: 20px;
+	z-index: 100040;
+	display: flex;
+	flex-direction: column;
+	gap: 8px;
+	max-width: 400px;
+	pointer-events: none;
+}
+
+body:not(.rtl) .tz-app .tz-toast-container {
+	left: auto;
+	right: 20px;
+}
+
+.tz-app.tz-has-selection .tz-toast-container {
+	bottom: 196px;
+}
+
+.tz-app .tz-toast {
+	pointer-events: auto;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 12px;
+	padding: 12px 14px;
+	border-radius: var(--tz-radius-md);
+	background-color: var(--tz-bg-inverse);
+	color: var(--tz-text-on-solid);
+	box-shadow: var(--tz-shadow-md);
+	font-size: 13px;
+	font-weight: 600;
+}
+
+.tz-app .tz-toast-error {
+	background-color: var(--tz-status-danger-solid);
+}
+
+.tz-app .tz-toast-body {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+}
+
+.tz-app .tz-toast-actions {
+	display: inline-flex;
+	align-items: center;
+	gap: 6px;
+	flex-shrink: 0;
+}
+
+.tz-app .tz-toast-action-btn {
+	padding: 4px 10px;
+	border-radius: var(--tz-radius-sm);
+	border: 1px solid rgba(255, 255, 255, 0.35);
+	background-color: rgba(255, 255, 255, 0.14);
+	color: var(--tz-text-on-solid);
+	font-size: 12px;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.tz-app .tz-toast-action-btn:hover {
+	background-color: rgba(255, 255, 255, 0.24);
+}
+
+.tz-app .tz-btn-icon-dark {
+	width: 28px;
+	height: 28px;
+	border-radius: var(--tz-radius-sm);
+	border: none;
+	background-color: transparent;
+	color: var(--tz-text-on-solid);
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	cursor: pointer;
+}
+
+.tz-app .tz-btn-icon-dark:hover {
+	background-color: rgba(255, 255, 255, 0.16);
+}
+
+/* ==========================================================================
+   8. Responsive Breakpoints (Tablet & Mobile <= 782px)
+   ========================================================================== */
+
+@media (max-width: 1120px) {
+	.tz-app .tz-filter-grid {
+		grid-template-columns: repeat(2, minmax(150px, 1fr));
+	}
+	.tz-app .tz-field-range {
+		grid-column: 1 / -1;
+	}
+}
+
+@media (max-width: 782px) {
+	.tz-app,
+	body:not(.rtl) .tz-app {
+		margin: 10px 8px 0;
+		padding: 14px 12px 48px;
+	}
+
+	.tz-app.tz-has-selection {
+		padding-bottom: 360px;
+	}
+
+	.tz-app .tz-header {
+		padding: 14px;
+	}
+
+	.tz-app .tz-tabs {
+		width: 100%;
+		justify-content: stretch;
+	}
+
+	.tz-app .tz-tab {
+		flex: 1 1 auto;
+		justify-content: center;
+		min-height: 44px;
+	}
+
+	.tz-app .tz-mobile-only {
+		display: inline-flex;
+	}
+
+	.tz-app .tz-filter-grid {
+		display: none;
+		grid-template-columns: 1fr;
+		margin-top: 12px;
+	}
+
+	.tz-app .tz-filter-grid.tz-filters-open {
+		display: grid;
+	}
+
+	.tz-app .tz-quick-tip {
+		display: none;
+	}
+
+	/* Full-width sticky bulk bar on WP mobile <= 782px */
+	.tz-app .tz-bulk-bar,
+	body.rtl .tz-app .tz-bulk-bar,
+	body.rtl.folded .tz-app .tz-bulk-bar,
+	body:not(.rtl) .tz-app .tz-bulk-bar,
+	body:not(.rtl).folded .tz-app .tz-bulk-bar {
+		right: 0;
+		left: 0;
+		max-height: 76vh;
+		overflow-y: auto;
+	}
+
+	.tz-app .tz-bulk-bar-inner {
+		padding: 12px 14px 14px;
+		gap: 10px;
+	}
+
+	.tz-app .tz-bulk-bar-main {
+		flex-direction: column;
+		align-items: stretch;
+		gap: 10px;
+	}
+
+	.tz-app .tz-action-pills {
+		display: grid;
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+		gap: 6px;
+	}
+
+	.tz-app .tz-action-pill {
+		min-height: 44px;
+		justify-content: center;
+		padding: 0 8px;
+		font-size: 12.5px;
+	}
+
+	.tz-app .tz-action-pill-danger {
+		grid-column: 1 / -1;
+	}
+
+	.tz-app .tz-bulk-step-value {
+		min-width: 0;
+	}
+
+	.tz-app .tz-bulk-value-input {
+		flex: 1 1 auto;
+		width: auto;
+		min-height: 44px;
+	}
+
+	.tz-app .tz-unit-btn,
+	.tz-app .tz-seg-btn {
+		min-height: 38px;
+	}
+
+	.tz-app .tz-step-label-spacer {
+		display: none;
+	}
+
+	.tz-app .tz-bulk-cta-btn {
+		width: 100%;
+		min-height: 44px;
+	}
+
+	.tz-app .tz-rounding-pair {
+		grid-template-columns: 1fr;
+	}
+
+	.tz-app .tz-kpi-strip {
+		grid-template-columns: repeat(2, minmax(0, 1fr));
+	}
+
+	.tz-app .tz-toast-container {
+		left: 12px;
+		right: 12px;
+		max-width: none;
+	}
+
+	.tz-app.tz-has-selection .tz-toast-container {
+		bottom: 16px;
+		top: 48px;
+		bottom: auto;
+	}
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.tz-app *,
+	.tz-app *::before,
+	.tz-app *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

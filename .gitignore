@@ -1,0 +1,10 @@
+.DS_Store
+Thumbs.db
+*.log
+*.zip
+*.bak
+node_modules/
+vendor/
+.idea/
+.vscode/
+.phpunit.result.cache
